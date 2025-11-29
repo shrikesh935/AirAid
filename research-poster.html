@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroMesh Research Poster - Avishkar 2025</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+            color: #1e293b;
+            line-height: 1.4;
+            padding: 20px;
+        }
+        
+        .poster {
+            width: 1189px; /* A0 width scaled */
+            height: 841px; /* A0 height scaled */
+            background: white;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 20px 40px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .category-slot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .category {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .slot {
+            background: white;
+            color: #1e40af;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .title-section {
+            text-align: center;
+        }
+        
+        .convention-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+        
+        .project-title {
+            background: white;
+            color: #1e40af;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 28px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .aircraft-icons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .aircraft-icon {
+            font-size: 32px;
+            opacity: 0.8;
+        }
+        
+        /* Main Content */
+        .content {
+            padding: 30px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 25px;
+            height: 100%;
+        }
+        
+        .section {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .section-content {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .section-content h4 {
+            color: #1e40af;
+            font-weight: 600;
+            margin: 12px 0 6px 0;
+            font-size: 14px;
+        }
+        
+        .section-content ul {
+            margin: 8px 0;
+            padding-left: 16px;
+        }
+        
+        .section-content li {
+            margin: 4px 0;
+        }
+        
+        /* Problem Section */
+        .problem {
+            grid-column: 1;
+            grid-row: 1;
+        }
+        
+        /* Working Mechanism */
+        .mechanism {
+            grid-column: 2;
+            grid-row: 1;
+        }
+        
+        /* Objective */
+        .objective {
+            grid-column: 3;
+            grid-row: 1;
+            position: relative;
+        }
+        
+        .cockpit-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            border-radius: 8px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cockpit-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="30" r="3" fill="white" opacity="0.3"/><circle cx="80" cy="20" r="2" fill="white" opacity="0.4"/><circle cx="60" cy="70" r="4" fill="white" opacity="0.2"/></svg>');
+        }
+        
+        /* Core Components */
+        .components {
+            grid-column: 1;
+            grid-row: 2;
+        }
+        
+        /* Architecture Diagram */
+        .architecture {
+            grid-column: 2;
+            grid-row: 2;
+            position: relative;
+        }
+        
+        .arch-diagram {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px dashed #3b82f6;
+            border-radius: 8px;
+            margin: 12px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .network-nodes {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .node {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            position: relative;
+        }
+        
+        .node::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 2px;
+            background: #3b82f6;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .node:last-child::after {
+            display: none;
+        }
+        
+        /* Social Impact */
+        .impact {
+            grid-column: 3;
+            grid-row: 2;
+        }
+        
+        .impact-image {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 8px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #f1f5f9;
+            border-top: 2px solid #e2e8f0;
+            padding: 15px 40px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .team-info {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .logo-section {
+            text-align: center;
+        }
+        
+        .aeromesh-logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .contact-info {
+            text-align: right;
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .poster {
+                width: 95vw;
+                height: auto;
+                aspect-ratio: 1189/841;
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            
+            .poster {
+                width: 100%;
+                height: 100vh;
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #fef3c7, #fbbf24);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .tech-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <!-- Header -->
+        <div class="header">
+            <div class="category-slot">
+                <div class="category">CATEGORY-C5</div>
+                <div class="slot">SLOT NO: LEVEL3/6</div>
+            </div>
+            
+            <div class="title-section">
+                <div class="convention-title">INTER-UNIVERSITY AVISHKAR RESEARCH CONVENTION 2025</div>
+                <div class="project-title">AeroMesh: Smart Hybrid Communication Network for Safer Skies</div>
+            </div>
+            
+            <div class="aircraft-icons">
+                <div class="aircraft-icon">✈️</div>
+                <div class="aircraft-icon">✈️</div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Problem Statement -->
+            <div class="section problem">
+                <div class="section-header">What is the Problem?</div>
+                <div class="section-content">
+                    <p>Aviation communication systems face critical vulnerabilities that put lives at risk:</p>
+                    
+                    <h4>Current Challenges:</h4>
+                    <ul>
+                        <li><strong>Satellite Dependency:</strong> Single point of failure during outages</li>
+                        <li><strong>Weather Interference:</strong> Signal loss in storms and extreme conditions</li>
+                        <li><strong>Coverage Gaps:</strong> Dead zones in remote areas and mountainous regions</li>
+                        <li><strong>High Costs:</strong> Expensive satellite-only solutions</li>
+                        <li><strong>No Redundancy:</strong> No backup when primary systems fail</li>
+                    </ul>
+                    
+                    <h4>Real Impact:</h4>
+                    <p>Communication failures lead to emergency situations, flight delays, and potential safety hazards. <span class="highlight">Lives are at stake</span> when aircraft lose contact with Air Traffic Control.</p>
+                </div>
+            </div>
+            
+            <!-- Working Mechanism -->
+            <div class="section mechanism">
+                <div class="section-header">Working Mechanism</div>
+                <div class="section-content">
+                    <h4>Intelligent Multi-Link Architecture:</h4>
+                    <ul>
+                        <li><strong>Primary Link:</strong> Satellite communication for long-range coverage</li>
+                        <li><strong>Secondary Link:</strong> Cellular/Tower networks in coverage zones</li>
+                        <li><strong>Emergency Backup:</strong> LoRa mesh network for critical situations</li>
+                    </ul>
+                    
+                    <h4>Smart Switching Process:</h4>
+                    <div style="background: #f0f9ff; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                        <strong>1.</strong> AI evaluates link quality & cost<br>
+                        <strong>2.</strong> Selects optimal communication path<br>
+                        <strong>3.</strong> Automatic failover if primary fails<br>
+                        <strong>4.</strong> Message delivery confirmation<br>
+                        <strong>5.</strong> Real-time sync with ATC systems
+                    </div>
+                    
+                    <h4>Key Technologies:</h4>
+                    <div>
+                        <span class="tech-badge">Firebase Realtime DB</span>
+                        <span class="tech-badge">LoRa Protocol</span>
+                        <span class="tech-badge">Satellite APIs</span>
+                        <span class="tech-badge">WebRTC</span>
+                        <span class="tech-badge">AI Routing</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Objective -->
+            <div class="section objective">
+                <div class="section-header">Objective</div>
+                <div class="section-content">
+                    <p>To develop a <span class="highlight">cost-effective, intelligent communication system</span> that provides continuous and reliable connectivity between aircraft and ATC using AeroMesh technology — even during severe weather or signal failure.</p>
+                    
+                    <div class="cockpit-image">
+                        🛩️
+                    </div>
+                    
+                    <h4>Primary Goals:</h4>
+                    <ul>
+                        <li><strong>100% Uptime:</strong> Guaranteed communication availability</li>
+                        <li><strong>Real-time Delivery:</strong> Sub-second message transmission</li>
+                        <li><strong>Cost Reduction:</strong> 70% cheaper than satellite-only systems</li>
+                        <li><strong>Emergency Priority:</strong> Critical alerts get instant routing</li>
+                        <li><strong>Scalable Architecture:</strong> Support unlimited aircraft</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Core Components -->
+            <div class="section components">
+                <div class="section-header">Core Components</div>
+                <div class="section-content">
+                    <h4>🛩️ Aircraft Unit:</h4>
+                    <ul>
+                        <li>Pilot interface for message sending</li>
+                        <li>Multi-link communication manager</li>
+                        <li>GPS positioning and flight tracking</li>
+                        <li>Emergency alert system</li>
+                        <li>Message encryption and queuing</li>
+                    </ul>
+                    
+                    <h4>📡 Communication Links:</h4>
+                    <ul>
+                        <li><strong>Satellite:</strong> Long-range, global coverage</li>
+                        <li><strong>Cellular/Tower:</strong> High-speed, cost-effective</li>
+                        <li><strong>LoRa Mesh:</strong> Emergency backup network</li>
+                    </ul>
+                    
+                    <h4>☁️ Cloud Infrastructure:</h4>
+                    <ul>
+                        <li>Firebase Realtime Database</li>
+                        <li>Message routing and persistence</li>
+                        <li>Analytics and monitoring</li>
+                        <li>Scalable architecture</li>
+                    </ul>
+                    
+                    <h4>🗼 ATC Dashboard:</h4>
+                    <ul>
+                        <li>Real-time message monitoring</li>
+                        <li>Emergency alert system</li>
+                        <li>Aircraft tracking and mapping</li>
+                        <li>System health monitoring</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- System Architecture -->
+            <div class="section architecture">
+                <div class="section-header">System Architecture</div>
+                <div class="section-content">
+                    <h4>Network Flow:</h4>
+                    <div class="arch-diagram">
+                        <div class="network-nodes">
+                            <div class="node">✈️</div>
+                            <div class="node">📡</div>
+                            <div class="node">☁️</div>
+                            <div class="node">🗼</div>
+                        </div>
+                        <div style="font-size: 11px; text-align: center; color: #64748b;">
+                            Aircraft → Multi-Link → Cloud → ATC
+                        </div>
+                    </div>
+                    
+                    <h4>Key Features:</h4>
+                    <ul>
+                        <li><strong>Mesh Communication:</strong> Creates web of airborne connections</li>
+                        <li><strong>AI-based Routing:</strong> Picks fastest, most reliable path automatically</li>
+                        <li><strong>Scalable Design:</strong> More aircraft = stronger network</li>
+                        <li><strong>Emergency Resilience:</strong> Works even if one or more nodes go offline</li>
+                        <li><strong>Global Reach:</strong> Operates with LoRa + optional satellite backup</li>
+                        <li><strong>Cost-Effective:</strong> Uses lightweight RF hardware, not heavy SATCOM systems</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Social Impact -->
+            <div class="section impact">
+                <div class="section-header">Social Impact</div>
+                <div class="section-content">
+                    <h4>🛡️ Safety Benefits:</h4>
+                    <ul>
+                        <li>Enables safer skies through maximum communication uptime</li>
+                        <li>Helps rescue, medical, and disaster aircraft maintain contact</li>
+                        <li>Provides low-cost safety tech to developing aviation sectors</li>
+                        <li>Reduces response time during emergencies and natural disasters</li>
+                    </ul>
+                    
+                    <div class="impact-image">
+                        🌍
+                    </div>
+                    
+                    <h4>🌟 Broader Applications:</h4>
+                    <ul>
+                        <li><strong>Commercial Aviation:</strong> Backup for passenger flights</li>
+                        <li><strong>Emergency Services:</strong> Rescue helicopters in remote areas</li>
+                        <li><strong>Disaster Response:</strong> When ground infrastructure fails</li>
+                        <li><strong>Autonomous Drones:</strong> BVLOS operations and delivery</li>
+                        <li><strong>Military Operations:</strong> Secure, redundant communications</li>
+                    </ul>
+                    
+                    <p style="margin-top: 12px; font-weight: 600; color: #059669;">
+                        <span class="highlight">70% cost reduction</span> makes aviation safety technology accessible globally.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="team-info">
+                <strong>Team:</strong> AeroMesh Research Group<br>
+                <strong>Institution:</strong> [Your University Name]<br>
+                <strong>Category:</strong> C5 - Engineering & Technology
+            </div>
+            
+            <div class="logo-section">
+                <div class="aeromesh-logo">AeroMesh</div>
+                <div style="font-size: 10px; color: #94a3b8;">Smart Aviation Communication</div>
+            </div>
+            
+            <div class="contact-info">
+                <strong>Contact:</strong> [Your Email]<br>
+                <strong>Demo:</strong> Live working prototype available<br>
+                <strong>GitHub:</strong> [Repository Link]
+            </div>
+        </div>
+    </div>
+</body>
+</html>

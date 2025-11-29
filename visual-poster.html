@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroMesh Visual Poster - Avishkar 2025</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f9ff;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .poster {
+            width: 1189px;
+            height: 841px;
+            background: white;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            color: white;
+        }
+        
+        .category-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .title-section h1 {
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .title-section p {
+            font-size: 16px;
+            opacity: 0.9;
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        .aircraft-icons {
+            font-size: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        /* Main Content Grid */
+        .content {
+            height: 641px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .section {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        /* Problem Section - Visual */
+        .problem {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-color: #fca5a5;
+        }
+        
+        .problem-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            height: 200px;
+        }
+        
+        .satellite-fail {
+            font-size: 60px;
+            position: relative;
+            animation: shake 2s infinite;
+        }
+        
+        .satellite-fail::after {
+            content: '❌';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 30px;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .problem-stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .stat {
+            text-align: center;
+            font-size: 12px;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: #dc2626;
+        }
+        
+        /* Solution Section - Network Diagram */
+        .solution {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-color: #86efac;
+        }
+        
+        .network-diagram {
+            height: 200px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .aircraft-node {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            z-index: 3;
+        }
+        
+        .network-links {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px 80px;
+        }
+        
+        .link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .link-icon {
+            font-size: 24px;
+        }
+        
+        .link-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            border-radius: 2px;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        .atc-node {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            z-index: 3;
+        }
+        
+        /* Architecture Section */
+        .architecture {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-color: #7dd3fc;
+        }
+        
+        .arch-flow {
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+        }
+        
+        .flow-row {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            align-items: center;
+        }
+        
+        .flow-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .flow-icon {
+            font-size: 32px;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .flow-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .flow-arrow {
+            font-size: 24px;
+            color: #3b82f6;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Features Section */
+        .features {
+            background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+            border-color: #fbbf24;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            height: 200px;
+        }
+        
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            background: white;
+            padding: 8px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .feature-text {
+            font-size: 11px;
+            font-weight: 600;
+            color: #92400e;
+        }
+        
+        .feature-metric {
+            font-size: 18px;
+            font-weight: 800;
+            color: #d97706;
+        }
+        
+        /* Impact Section */
+        .impact {
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+            border-color: #c084fc;
+        }
+        
+        .impact-visual {
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .globe {
+            font-size: 60px;
+            position: relative;
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .impact-stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+        }
+        
+        .impact-stat {
+            text-align: center;
+        }
+        
+        .impact-number {
+            font-size: 20px;
+            font-weight: 800;
+            color: #7c3aed;
+        }
+        
+        .impact-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #6b21a8;
+        }
+        
+        /* Technology Section */
+        .technology {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-color: #6ee7b7;
+        }
+        
+        .tech-stack {
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .tech-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tech-badge {
+            background: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #059669;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            border: 2px solid #10b981;
+        }
+        
+        .tech-diagram {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .tech-icon {
+            font-size: 24px;
+            background: white;
+            padding: 8px;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        
+        .tech-connector {
+            width: 30px;
+            height: 2px;
+            background: #10b981;
+        }
+        
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: #f1f5f9;
+            border-top: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+        
+        .team-info {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .qr-placeholder {
+            width: 60px;
+            height: 60px;
+            background: #e2e8f0;
+            border: 2px dashed #94a3b8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #64748b;
+            text-align: center;
+        }
+        
+        /* Responsive for screenshot */
+        @media screen and (max-width: 1200px) {
+            .poster {
+                width: 95vw;
+                height: auto;
+                aspect-ratio: 1189/841;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <!-- Header -->
+        <div class="header">
+            <div class="category-badge">CATEGORY-C5</div>
+            <div class="title-section">
+                <h1>AeroMesh: Smart Hybrid Communication Network</h1>
+                <p>INTER-UNIVERSITY AVISHKAR RESEARCH CONVENTION 2025</p>
+            </div>
+            <div class="aircraft-icons">
+                <div>✈️</div>
+                <div>🛩️</div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Problem -->
+            <div class="section problem">
+                <div class="section-title">❌ The Problem</div>
+                <div class="problem-visual">
+                    <div class="satellite-fail">🛰️</div>
+                    <div style="font-size: 14px; font-weight: 600; color: #dc2626; text-align: center;">
+                        Communication Failures = Safety Risk
+                    </div>
+                    <div class="problem-stats">
+                        <div class="stat">
+                            <div class="stat-number">30%</div>
+                            <div>Weather<br>Outages</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">$$$</div>
+                            <div>High<br>Costs</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">0</div>
+                            <div>Backup<br>Systems</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Solution -->
+            <div class="section solution">
+                <div class="section-title">✅ AeroMesh Solution</div>
+                <div class="network-diagram">
+                    <div class="aircraft-node">✈️</div>
+                    <div class="network-links">
+                        <div class="link">
+                            <div class="link-icon">🛰️</div>
+                            <div class="link-line"></div>
+                            <div>Satellite</div>
+                        </div>
+                        <div class="link">
+                            <div class="link-icon">📡</div>
+                            <div class="link-line"></div>
+                            <div>Cellular</div>
+                        </div>
+                        <div class="link">
+                            <div class="link-icon">📶</div>
+                            <div class="link-line"></div>
+                            <div>LoRa Mesh</div>
+                        </div>
+                    </div>
+                    <div class="atc-node">🗼</div>
+                </div>
+                <div style="text-align: center; font-size: 12px; font-weight: 600; color: #059669; margin-top: 10px;">
+                    Smart Auto-Switching • 100% Uptime • Real-Time
+                </div>
+            </div>
+            
+            <!-- Architecture -->
+            <div class="section architecture">
+                <div class="section-title">🏗️ System Architecture</div>
+                <div class="arch-flow">
+                    <div class="flow-row">
+                        <div class="flow-node">
+                            <div class="flow-icon">✈️</div>
+                            <div class="flow-label">Aircraft<br>Unit</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-node">
+                            <div class="flow-icon">🤖</div>
+                            <div class="flow-label">AI Link<br>Manager</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-node">
+                            <div class="flow-icon">☁️</div>
+                            <div class="flow-label">Firebase<br>Cloud</div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                    <div class="flow-row">
+                        <div class="flow-node">
+                            <div class="flow-icon">🗼</div>
+                            <div class="flow-label">ATC<br>Dashboard</div>
+                        </div>
+                        <div class="flow-arrow">←</div>
+                        <div class="flow-node">
+                            <div class="flow-icon">📊</div>
+                            <div class="flow-label">Real-Time<br>Sync</div>
+                        </div>
+                        <div class="flow-arrow">←</div>
+                        <div class="flow-node">
+                            <div class="flow-icon">🔄</div>
+                            <div class="flow-label">Message<br>Router</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features -->
+            <div class="section features">
+                <div class="section-title">⭐ Key Features</div>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🛡️</div>
+                        <div class="feature-text">Guaranteed Delivery</div>
+                        <div class="feature-metric">100%</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">Real-Time Speed</div>
+                        <div class="feature-metric">&lt;1s</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💰</div>
+                        <div class="feature-text">Cost Reduction</div>
+                        <div class="feature-metric">70%</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🚨</div>
+                        <div class="feature-text">Emergency Priority</div>
+                        <div class="feature-metric">Auto</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Impact -->
+            <div class="section impact">
+                <div class="section-title">🌍 Global Impact</div>
+                <div class="impact-visual">
+                    <div class="globe">🌍</div>
+                    <div class="impact-stats">
+                        <div class="impact-stat">
+                            <div class="impact-number">∞</div>
+                            <div class="impact-label">Aircraft<br>Supported</div>
+                        </div>
+                        <div class="impact-stat">
+                            <div class="impact-number">24/7</div>
+                            <div class="impact-label">Availability</div>
+                        </div>
+                        <div class="impact-stat">
+                            <div class="impact-number">🛡️</div>
+                            <div class="impact-label">Lives<br>Saved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Technology -->
+            <div class="section technology">
+                <div class="section-title">💻 Technology Stack</div>
+                <div class="tech-stack">
+                    <div class="tech-row">
+                        <div class="tech-badge">Firebase</div>
+                        <div class="tech-badge">LoRa</div>
+                        <div class="tech-badge">WebRTC</div>
+                    </div>
+                    <div class="tech-row">
+                        <div class="tech-badge">JavaScript</div>
+                        <div class="tech-badge">HTML5</div>
+                        <div class="tech-badge">CSS3</div>
+                    </div>
+                    <div class="tech-diagram">
+                        <div class="tech-icon">📱</div>
+                        <div class="tech-connector"></div>
+                        <div class="tech-icon">☁️</div>
+                        <div class="tech-connector"></div>
+                        <div class="tech-icon">🖥️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="team-info">
+                <strong>Team:</strong> AeroMesh Research Group<br>
+                <strong>Institution:</strong> [Your University]
+            </div>
+            <div class="logo">AeroMesh</div>
+            <div class="qr-placeholder">
+                QR Code<br>
+                Live Demo
+            </div>
+        </div>
+    </div>
+</body>
+</html>

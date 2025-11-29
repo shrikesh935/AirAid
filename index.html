@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroMesh - Smart Hybrid Aviation Communication</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      /* Tech-focused elegant design */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0a0e27 0%, #1a1b3a 50%, #2d1b69 100%);
+        color: #e2e8f0;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      
+      /* Glassmorphism Navigation */
+      .nav {
+        position: sticky;
+        top: 20px;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 32px;
+        margin: 20px 0 40px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+      
+      .brand {
+        font-size: 24px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #60a5fa, #34d399);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .nav-links {
+        display: flex;
+        gap: 32px;
+      }
+      
+      .nav a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      
+      .nav a:hover {
+        color: #60a5fa;
+        transform: translateY(-2px);
+      }
+      
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        padding: 120px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(ellipse at center, rgba(96, 165, 250, 0.15) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+      
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 20px;
+        background: rgba(52, 211, 153, 0.1);
+        border: 1px solid rgba(52, 211, 153, 0.3);
+        border-radius: 50px;
+        color: #34d399;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 32px;
+      }
+      
+      .hero h1 {
+        font-size: clamp(48px, 8vw, 80px);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 24px;
+        background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .hero .accent {
+        background: linear-gradient(135deg, #60a5fa 0%, #34d399 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .hero p {
+        font-size: 20px;
+        color: #94a3b8;
+        max-width: 600px;
+        margin: 0 auto 40px;
+      }
+      
+      .hero-actions {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      
+      .btn {
+        padding: 16px 32px;
+        border-radius: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .btn-primary {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        color: white;
+        border: none;
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+      }
+      
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        color: #e2e8f0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+      }
+      
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-3px);
+      }
+      
+      /* Sections */
+      .section {
+        margin: 80px 0;
+        padding: 60px 40px;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+      
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      
+      .section-title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .section-subtitle {
+        font-size: 18px;
+        color: #94a3b8;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      
+      /* Grid Layouts */
+      .grid {
+        display: grid;
+        gap: 30px;
+      }
+      
+      .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+      
+      /* Cards */
+      .card {
+        padding: 32px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        transition: all 0.3s ease;
+      }
+      
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        border-color: rgba(96, 165, 250, 0.3);
+      }
+      
+      .card h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #f1f5f9;
+      }
+      
+      .card p {
+        color: #94a3b8;
+        line-height: 1.6;
+      }
+      
+      /* Tech Flow */
+      .tech-flow {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin: 40px 0;
+      }
+      
+      .flow-step {
+        text-align: center;
+        padding: 24px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        transition: all 0.3s ease;
+      }
+      
+      .flow-step:hover {
+        background: rgba(96, 165, 250, 0.1);
+        border-color: rgba(96, 165, 250, 0.3);
+      }
+      
+      .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        border-radius: 50%;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      
+      /* Architecture Grid */
+      .arch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+      
+      .arch-box {
+        padding: 28px;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        text-align: center;
+      }
+      
+      .arch-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        display: block;
+      }
+      
+      /* Features Grid */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+      }
+      
+      .feature-card {
+        padding: 32px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        transition: all 0.3s ease;
+      }
+      
+      .feature-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
+      
+      .feature-icon {
+        font-size: 32px;
+        margin-bottom: 16px;
+        display: block;
+      }
+      
+      /* Tech Stack */
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin: 40px 0;
+      }
+      
+      .tech-badge {
+        padding: 8px 16px;
+        background: rgba(96, 165, 250, 0.1);
+        border: 1px solid rgba(96, 165, 250, 0.3);
+        border-radius: 20px;
+        color: #60a5fa;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      
+      /* Responsive */
+      @media (max-width: 768px) {
+        .nav { padding: 12px 20px; }
+        .nav-links { gap: 20px; }
+        .hero { padding: 80px 0; }
+        .section { padding: 40px 20px; }
+        .hero-actions { flex-direction: column; align-items: center; }
+      }
+    </style>
+</head>
+<body>
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">AeroMesh</div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#technology">Technology</a>
+          <a href="#features">Features</a>
+          <a href="aircraft-console.html">Console</a>
+          <a href="atc-dashboard.html">Dashboard</a>
+        </div>
+      </nav>
+
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span>🚀</span> Next-Generation Aviation Technology
+          </div>
+          <h1>The Future of <span class="accent">Smart Aviation</span> Communication</h1>
+          <p>AeroMesh delivers resilient, multi-link communication systems that ensure 100% uptime between aircraft and ATC — even in extreme conditions.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="aircraft-console.html">Launch Aircraft Console</a>
+            <a class="btn btn-secondary" href="atc-dashboard.html">View ATC Dashboard</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="problem-solution">
+        <div class="section-header">
+          <h2 class="section-title">The Challenge & Our Innovation</h2>
+          <p class="section-subtitle">Addressing critical gaps in aviation communication with next-generation technology</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>🚨 The Problem</h3>
+            <p>Aircraft communication failures due to satellite outages, poor coverage, and extreme weather create safety risks. Legacy systems lack redundancy and graceful fallback mechanisms.</p>
+          </div>
+          <div class="card">
+            <h3>✨ Our Solution</h3>
+            <p>AeroMesh provides intelligent multi-link communication that seamlessly switches between Satellite, Cellular, and LoRa Mesh networks, ensuring 100% uptime with guaranteed message delivery.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="technology">
+        <div class="section-header">
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">Intelligent routing and adaptive communication protocols</p>
+        </div>
+        <div class="tech-flow">
+          <div class="flow-step">
+            <div class="step-number">1</div>
+            <h4>Message Packaging</h4>
+            <p>Aircraft unit encrypts and packages messages with metadata and priority levels</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-number">2</div>
+            <h4>Link Selection</h4>
+            <p>AI-powered link manager evaluates Satellite → Tower → Mesh by quality and cost</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-number">3</div>
+            <h4>Transmission</h4>
+            <p>Message sent with automatic retries and store-and-forward capabilities</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-number">4</div>
+            <h4>Cloud Relay</h4>
+            <p>Firebase processes and fans out messages to ATC stations in real-time</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-number">5</div>
+            <h4>Confirmation</h4>
+            <p>ATC acknowledgment returns via fastest available communication path</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="architecture">
+        <div class="section-header">
+          <h2 class="section-title">System Architecture</h2>
+          <p class="section-subtitle">Distributed, resilient infrastructure designed for mission-critical operations</p>
+        </div>
+        <div class="arch-grid">
+          <div class="arch-box">
+            <div class="arch-icon">✈️</div>
+            <h3>Aircraft Unit</h3>
+            <p>Pilot interface, link manager, GPS tracking, message queue, and encryption engine</p>
+          </div>
+          <div class="arch-box">
+            <div class="arch-icon">📡</div>
+            <h3>Multi-Link Network</h3>
+            <p>Satellite, Tower/Cellular, and LoRa Mesh with intelligent dynamic selection</p>
+          </div>
+          <div class="arch-box">
+            <div class="arch-icon">☁️</div>
+            <h3>Cloud Infrastructure</h3>
+            <p>Firebase Realtime Database for low-latency message routing and persistence</p>
+          </div>
+          <div class="arch-box">
+            <div class="arch-icon">🗼</div>
+            <h3>ATC Dashboard</h3>
+            <p>Real-time map, message management, emergency alerts, and system monitoring</p>
+          </div>
+          <div class="arch-box">
+            <div class="arch-icon">📊</div>
+            <h3>Analytics Engine</h3>
+            <p>Connection health monitoring, delivery metrics, and comprehensive audit logging</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-header">
+          <h2 class="section-title">Core Features</h2>
+          <p class="section-subtitle">Advanced capabilities that set AeroMesh apart from traditional communication systems</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Guaranteed Delivery</h3>
+            <p>Advanced acknowledgment system with automatic retries and message queuing ensures zero message loss</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>Multi-Link Resilience</h3>
+            <p>Seamless handover between Satellite, Cellular, and LoRa Mesh networks with zero downtime</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🚨</div>
+            <h3>Emergency Priority</h3>
+            <p>Critical messages broadcast simultaneously across all available links with visual and audio alerts</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🗺️</div>
+            <h3>Real-Time Mapping</h3>
+            <p>Interactive Leaflet-powered maps with live aircraft tracking and proximity awareness</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Cost Effective</h3>
+            <p>70% lower costs using commodity hardware and intelligent bandwidth management</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Infinitely Scalable</h3>
+            <p>Cloud-native architecture supports unlimited aircraft and ATC stations simultaneously</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tech-stack">
+        <div class="section-header">
+          <h2 class="section-title">Technology Stack</h2>
+          <p class="section-subtitle">Built with modern, proven technologies for reliability and performance</p>
+        </div>
+        <div class="tech-stack">
+          <div class="tech-badge">HTML5</div>
+          <div class="tech-badge">CSS3</div>
+          <div class="tech-badge">JavaScript ES6+</div>
+          <div class="tech-badge">Leaflet Maps</div>
+          <div class="tech-badge">Firebase Realtime DB</div>
+          <div class="tech-badge">WebRTC</div>
+          <div class="tech-badge">LoRa Protocol</div>
+          <div class="tech-badge">Satellite APIs</div>
+        </div>
+      </section>
+
+      <section class="section" id="use-cases">
+        <div class="section-header">
+          <h2 class="section-title">Real-World Applications</h2>
+          <p class="section-subtitle">Transforming aviation safety across multiple sectors and use cases</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>🛫 Commercial Aviation</h3>
+            <p>Backup communication for passenger aircraft during primary system failures or coverage gaps</p>
+          </div>
+          <div class="card">
+            <h3>🚁 Emergency Services</h3>
+            <p>Reliable communication for rescue helicopters operating in remote or disaster-affected areas</p>
+          </div>
+          <div class="card">
+            <h3>🌪️ Disaster Response</h3>
+            <p>Mission-critical communication when ground infrastructure is compromised or destroyed</p>
+          </div>
+          <div class="card">
+            <h3>🤖 Autonomous Drones</h3>
+            <p>BVLOS operations, swarm coordination, and automated delivery systems</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="getting-started">
+        <div class="section-header">
+          <h2 class="section-title">Quick Start Guide</h2>
+          <p class="section-subtitle">Get AeroMesh running in minutes with our streamlined setup process</p>
+        </div>
+        <div class="tech-flow">
+          <div class="flow-step">
+            <div class="step-number">1</div>
+            <h4>Firebase Setup</h4>
+            <p>Create project and enable Realtime Database in test mode</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-number">2</div>
+            <h4>Configuration</h4>
+            <p>Add your Firebase config to firebase-config.js</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-number">3</div>
+            <h4>Demo Mode</h4>
+            <p>Launch aircraft-console.html and enable simulation</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-number">4</div>
+            <h4>Live Data</h4>
+            <p>Connect real aircraft/ATC feeds to the airspace database node</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="section" style="text-align: center; background: rgba(255, 255, 255, 0.02); border-top: 1px solid rgba(255, 255, 255, 0.1);">
+        <div class="section-header">
+          <h2 class="section-title">Ready to Transform Aviation Communication?</h2>
+          <p class="section-subtitle">Join the future of resilient, intelligent aviation technology</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="aircraft-console.html">Try Aircraft Console</a>
+          <a class="btn btn-secondary" href="atc-dashboard.html">View ATC Dashboard</a>
+        </div>
+        <div style="margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #64748b;">
+          <p style="margin-bottom: 8px;">© 2025 AeroMesh - Smart Aviation Communication Systems</p>
+          <p style="font-size: 14px;">Built for Avishkar 2025 Inter-University Research Convention</p>
+        </div>
+      </footer>
+    </div>
+</body>
+</html>
